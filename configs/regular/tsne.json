@@ -24,12 +24,7 @@
     },
     "TEMPLATES": {
         "sklearn tsne": {
-            "SETS": [
-                "sklearn-ex[cpu] implementations",
-                "common tsne parameters",
-                "sklearn parameters",
-                "tsne datasets"
-            ]
+            "SETS": ["sklearn-ex[cpu] implementations", "common tsne parameters", "sklearn parameters", "tsne datasets"]
         },
         "cuml tsne": {
             "SETS": ["cuml implementation", "common tsne parameters", "cuml parameters", "tsne datasets"]
