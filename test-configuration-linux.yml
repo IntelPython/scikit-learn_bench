@@ -19,39 +19,44 @@ steps:
     inputs:
       versionSpec: "$(PYTHON_VERSION)"
   - script: |
+      curl -fsSL -o $HOME/miniforge.sh https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-x86_64.sh
+      bash $HOME/miniforge.sh -b -p $HOME/miniforge3
+    displayName: Install Miniforge
+  - script: |
+      source $HOME/miniforge3/etc/profile.d/conda.sh
       conda create -y -n bench-env -c conda-forge -c nodefaults python=$(PYTHON_VERSION) pip
     displayName: Environment initialization
   - script: |
-      source /usr/share/miniconda/etc/profile.d/conda.sh
+      source $HOME/miniforge3/etc/profile.d/conda.sh
       conda activate bench-env
       pip install -r envs/requirements-sklearn.txt
       pip list
     displayName: Install requirements via pip
     condition: eq(variables['PKG_MANAGER'], 'pip')
   - script: |
-      source /usr/share/miniconda/etc/profile.d/conda.sh
+      source $HOME/miniforge3/etc/profile.d/conda.sh
       conda activate bench-env
       conda env update -f envs/conda-env-sklearn.yml -n bench-env
       conda list
     displayName: Install requirements via conda
     condition: eq(variables['PKG_MANAGER'], 'conda')
   - script: |
-      source /usr/share/miniconda/etc/profile.d/conda.sh
+      source $HOME/miniforge3/etc/profile.d/conda.sh
       conda activate bench-env
       python -m sklbench --report -l DEBUG --report -p algorithm:library=sklearn,sklearnex algorithm:estimator=PCA,KMeans,KNeighborsClassifier data:source=make_classification data:generation_kwargs:n_samples=10000 data:generation_kwargs:n_classes=2 data:split_kwargs:train_size=0.5 data:split_kwargs:test_size=0.5
     displayName: CLI arguments example run
   - script: |
-      source /usr/share/miniconda/etc/profile.d/conda.sh
+      source $HOME/miniforge3/etc/profile.d/conda.sh
       conda activate bench-env
       python -m sklbench --report -l DEBUG --report -c configs/sklearn_example.json
     displayName: Sklearn example run
   - script: |
-      source /usr/share/miniconda/etc/profile.d/conda.sh
+      source $HOME/miniforge3/etc/profile.d/conda.sh
       conda activate bench-env
       python -m sklbench --report -l DEBUG --report -c configs/xgboost_example.json
     displayName: XGBoost example run
   - script: |
-      source /usr/share/miniconda/etc/profile.d/conda.sh
+      source $HOME/miniforge3/etc/profile.d/conda.sh
       conda activate bench-env
       python -m sklbench -l INFO -c configs/testing/azure-pipelines-ci.json --prefetch-datasets --report --diff-cols library --compatibility-mode
     displayName: CI config run
