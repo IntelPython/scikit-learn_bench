@@ -27,7 +27,31 @@
                     "split_kwargs": { "ignore": true }
                 }
             ]
-        }
+        },
+        "dbscan metrics": [
+            {
+                "algorithm": { "estimator_params": { "metric": ["manhattan", "chebyshev"] } },
+                "data": {
+                    "source": "make_blobs",
+                    "generation_kwargs": [
+                        { "centers": 10, "n_samples": 20000, "n_features": 8, "cluster_std": 2.0 },
+                        { "centers": 10, "n_samples": 50000, "n_features": 64, "cluster_std": 2.0 }
+                    ],
+                    "split_kwargs": { "ignore": true }
+                }
+            },
+            {
+                "algorithm": {
+                    "estimator_params": [{ "metric": "cosine" }, { "metric": "minkowski", "p": 3 }]
+                },
+                "data": {
+                    "source": "make_blobs",
+                    "generation_kwargs": { "centers": 10, "n_samples": 20000, "n_features": 8, "cluster_std": 2.0 },
+                    "split_kwargs": { "ignore": true }
+                }
+            }
+        ],
+        "dbscan metrics bench": { "bench": { "n_runs": 3, "time_limit": 10 } }
     },
     "TEMPLATES": {
         "sklearn dbscan": {
@@ -40,6 +64,15 @@
         },
         "cuml dbscan": {
             "SETS": ["cuml implementation", "common dbscan parameters", "cuml dbscan parameters", "dbscan datasets"]
+        },
+        "sklearn dbscan metrics": {
+            "SETS": [
+                "sklearn-ex[cpu,gpu] implementations",
+                "common dbscan parameters",
+                "sklearn dbscan parameters",
+                "dbscan metrics",
+                "dbscan metrics bench"
+            ]
         }
     }
 }
