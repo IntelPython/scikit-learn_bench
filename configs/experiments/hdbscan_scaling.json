@@ -6,6 +6,7 @@
         },
         "hdbscan thread scaling": [
             { "bench": { "taskset": "0" }, "algorithm": { "estimator_params": { "n_jobs": 1 } } },
+            { "bench": { "taskset": "0-1" }, "algorithm": { "estimator_params": { "n_jobs": 2 } } },
             { "bench": { "taskset": "0-3" }, "algorithm": { "estimator_params": { "n_jobs": 4 } } },
             { "bench": { "taskset": "0-7" }, "algorithm": { "estimator_params": { "n_jobs": 8 } } },
             { "bench": { "taskset": "0-15" }, "algorithm": { "estimator_params": { "n_jobs": 16 } } },
