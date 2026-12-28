@@ -1,0 +1,51 @@
+{
+    "INCLUDE": ["../common/sklearn.json", "../common/hdbscan.json", "../weekly/hdbscan.json"],
+    "PARAMETERS_SETS": {
+        "sklearnex implementations": [
+            {
+                "algorithm": {
+                    "library": "sklearnex.preview",
+                    "device": "cpu",
+                    "estimator_params": { "n_jobs": "[SPECIAL_VALUE]physical_cpus" }
+                }
+            },
+            {
+                "algorithm": {
+                    "library": "sklearnex.preview",
+                    "device": "gpu",
+                    "sklearn_context": { "array_api_dispatch": true }
+                },
+                "data": { "format": "dpnp", "order": "C" }
+            }
+        ],
+        "hdbscan library implementation": {
+            "algorithm": {
+                "library": "hdbscan",
+                "estimator_params": {
+                    "min_samples": 4,
+                    "approx_min_span_tree": false,
+                    "gen_min_span_tree": false,
+                    "core_dist_n_jobs": -1
+                }
+            }
+        }
+    },
+    "TEMPLATES": {
+        "sklearnex tree methods": {
+            "SETS": ["common hdbscan parameters", "sklearnex implementations", "high-load hdbscan tree datasets"],
+            "algorithm": { "estimator_params": { "algorithm": ["kd_tree", "ball_tree"] } }
+        },
+        "hdbscan library tree methods": {
+            "SETS": ["common hdbscan parameters", "hdbscan library implementation", "high-load hdbscan tree datasets"],
+            "algorithm": { "estimator_params": { "algorithm": ["boruvka_kdtree", "boruvka_balltree"] } }
+        },
+        "sklearnex brute force": {
+            "SETS": ["common hdbscan parameters", "sklearnex implementations", "high-load hdbscan brute datasets"],
+            "algorithm": { "estimator_params": { "algorithm": "brute" } }
+        },
+        "hdbscan library brute force": {
+            "SETS": ["common hdbscan parameters", "hdbscan library implementation", "high-load hdbscan brute datasets"],
+            "algorithm": { "estimator_params": { "algorithm": "generic" } }
+        }
+    }
+}

@@ -1,0 +1,36 @@
+{
+    "INCLUDE": ["../common/sklearn.json", "../common/hdbscan.json", "../weekly/hdbscan.json"],
+    "PARAMETERS_SETS": {
+        "sklearnex gpu implementation": {
+            "algorithm": {
+                "library": "sklearnex.preview",
+                "device": "gpu",
+                "sklearn_context": { "array_api_dispatch": true }
+            },
+            "data": { "format": "dpnp", "order": "C" }
+        },
+        "cuml hdbscan implementation": {
+            "algorithm": {
+                "library": "cuml",
+                "estimator_params": { "build_algo": ["brute_force", "nn_descent"] }
+            },
+            "data": { "format": "cupy" }
+        }
+    },
+    "TEMPLATES": {
+        "sklearnex tree datasets": {
+            "SETS": ["common hdbscan parameters", "sklearnex gpu implementation", "high-load hdbscan tree datasets"],
+            "algorithm": { "estimator_params": { "algorithm": "kd_tree" } }
+        },
+        "cuml tree datasets": {
+            "SETS": ["common hdbscan parameters", "cuml hdbscan implementation", "high-load hdbscan tree datasets"]
+        },
+        "sklearnex brute datasets": {
+            "SETS": ["common hdbscan parameters", "sklearnex gpu implementation", "high-load hdbscan brute datasets"],
+            "algorithm": { "estimator_params": { "algorithm": "brute" } }
+        },
+        "cuml brute datasets": {
+            "SETS": ["common hdbscan parameters", "cuml hdbscan implementation", "high-load hdbscan brute datasets"]
+        }
+    }
+}

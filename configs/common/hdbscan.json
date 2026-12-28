@@ -1,0 +1,15 @@
+{
+    "PARAMETERS_SETS": {
+        "common hdbscan parameters": {
+            "algorithm": {
+                "estimator": "HDBSCAN",
+                "estimator_params": { "min_cluster_size": 5, "min_samples": 5 }
+            }
+        },
+        "sklearn hdbscan parameters": {
+            "algorithm": {
+                "estimator_params": { "n_jobs": "[SPECIAL_VALUE]physical_cpus" }
+            }
+        }
+    }
+}

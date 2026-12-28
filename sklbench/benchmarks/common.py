@@ -37,7 +37,9 @@ def enrich_result(result: Dict, bench_case: BenchCase) -> Dict:
                 "sklbench.emulators.",
                 "",
             )
-            .replace(".utils", ""),
+            .replace(".utils", "")
+            # preview estimators are reported as sklearnex ones to pair with sklearn
+            .split(".preview")[0],
             "device": get_bench_case_value(bench_case, "algorithm:device"),
         }
     )

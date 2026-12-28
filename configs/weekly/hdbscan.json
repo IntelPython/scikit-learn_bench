@@ -1,0 +1,94 @@
+{
+    "INCLUDE": ["../common/sklearn.json", "../common/hdbscan.json"],
+    "PARAMETERS_SETS": {
+        "high-load hdbscan tree datasets": {
+            "data": [
+                {
+                    "dataset": ["road_network", "covtype"],
+                    "split_kwargs": { "train_size": 100000 },
+                    "preprocessing_kwargs": { "normalize": "standard" }
+                },
+                {
+                    "source": "make_blobs",
+                    "generation_kwargs": [
+                        { "centers": 10, "n_samples": 100000, "n_features": [4, 16, 64], "cluster_std": 2.0 },
+                        { "centers": 10, "n_samples": 150000, "n_features": 8, "cluster_std": 2.0 }
+                    ],
+                    "split_kwargs": { "ignore": true }
+                }
+            ]
+        },
+        "high-load hdbscan brute datasets": {
+            "data": [
+                {
+                    "dataset": "cifar",
+                    "split_kwargs": { "train_size": 15000 },
+                    "preprocessing_kwargs": { "normalize": "mean" }
+                },
+                {
+                    "dataset": "sensit",
+                    "split_kwargs": { "train_size": 20000 },
+                    "preprocessing_kwargs": { "normalize": "standard" }
+                },
+                {
+                    "source": "make_blobs",
+                    "generation_kwargs": {
+                        "centers": 10,
+                        "n_samples": 20000,
+                        "n_features": [64, 256, 1024],
+                        "cluster_std": 4.0
+                    },
+                    "split_kwargs": { "ignore": true }
+                }
+            ]
+        },
+        "high-load hdbscan metric cases": [
+            {
+                "data": {
+                    "dataset": "road_network",
+                    "split_kwargs": { "train_size": 50000 },
+                    "preprocessing_kwargs": { "normalize": "standard" }
+                },
+                "algorithm": {
+                    "estimator_params": { "algorithm": ["kd_tree", "ball_tree"], "metric": ["manhattan", "chebyshev"] }
+                }
+            },
+            {
+                "data": {
+                    "dataset": "cifar",
+                    "split_kwargs": { "train_size": 15000 },
+                    "preprocessing_kwargs": { "normalize": "mean" }
+                },
+                "algorithm": { "estimator_params": { "algorithm": "brute", "metric": "cosine" } }
+            }
+        ]
+    },
+    "TEMPLATES": {
+        "sklearn hdbscan tree methods": {
+            "SETS": [
+                "sklearn-ex[cpu] preview implementations",
+                "common hdbscan parameters",
+                "sklearn hdbscan parameters",
+                "high-load hdbscan tree datasets"
+            ],
+            "algorithm": { "estimator_params": { "algorithm": ["kd_tree", "ball_tree"] } }
+        },
+        "sklearn hdbscan brute force": {
+            "SETS": [
+                "sklearn-ex[cpu] preview implementations",
+                "common hdbscan parameters",
+                "sklearn hdbscan parameters",
+                "high-load hdbscan brute datasets"
+            ],
+            "algorithm": { "estimator_params": { "algorithm": "brute" } }
+        },
+        "sklearn hdbscan metrics": {
+            "SETS": [
+                "sklearn-ex[cpu] preview implementations",
+                "common hdbscan parameters",
+                "sklearn hdbscan parameters",
+                "high-load hdbscan metric cases"
+            ]
+        }
+    }
+}

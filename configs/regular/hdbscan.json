@@ -1,0 +1,53 @@
+{
+    "INCLUDE": ["../common/sklearn.json", "../common/hdbscan.json"],
+    "PARAMETERS_SETS": {
+        "hdbscan datasets": [
+            {
+                "data": {
+                    "dataset": "skin_segmentation",
+                    "split_kwargs": { "train_size": 100000 },
+                    "preprocessing_kwargs": { "normalize": "standard" }
+                },
+                "algorithm": {
+                    "estimator_params": { "algorithm": "kd_tree", "metric": ["euclidean", "manhattan"] }
+                }
+            },
+            {
+                "data": {
+                    "source": "make_blobs",
+                    "generation_kwargs": { "centers": 100, "n_samples": 100000, "n_features": 8, "cluster_std": 1.0 },
+                    "split_kwargs": { "ignore": true }
+                },
+                "algorithm": {
+                    "estimator_params": { "algorithm": "ball_tree", "metric": ["euclidean", "chebyshev"] }
+                }
+            },
+            {
+                "data": {
+                    "source": "make_blobs",
+                    "generation_kwargs": { "centers": 10, "n_samples": 20000, "n_features": 4, "cluster_std": 1.0 },
+                    "split_kwargs": { "ignore": true }
+                },
+                "algorithm": { "estimator_params": { "algorithm": "brute" } }
+            },
+            {
+                "data": {
+                    "dataset": "mnist",
+                    "split_kwargs": { "train_size": 20000 },
+                    "preprocessing_kwargs": { "normalize": "standard" }
+                },
+                "algorithm": { "estimator_params": { "algorithm": "brute", "metric": ["euclidean", "cosine"] } }
+            }
+        ]
+    },
+    "TEMPLATES": {
+        "sklearn hdbscan": {
+            "SETS": [
+                "sklearn-ex[cpu,gpu] preview implementations",
+                "common hdbscan parameters",
+                "sklearn hdbscan parameters",
+                "hdbscan datasets"
+            ]
+        }
+    }
+}
