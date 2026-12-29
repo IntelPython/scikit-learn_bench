@@ -27,6 +27,26 @@
                     "split_kwargs": { "ignore": true }
                 }
             ]
+        },
+        "dbscan tree datasets": {
+            "data": [
+                { "dataset": "susy", "split_kwargs": { "train_size": 100000 } },
+                {
+                    "dataset": "skin_segmentation",
+                    "split_kwargs": { "train_size": 100000 },
+                    "preprocessing_kwargs": { "normalize": "standard" }
+                },
+                {
+                    "source": "make_blobs",
+                    "generation_kwargs": {
+                        "centers": 10,
+                        "n_samples": 50000,
+                        "n_features": [3, 8, 16],
+                        "cluster_std": 2.0
+                    },
+                    "split_kwargs": { "ignore": true }
+                }
+            ]
         }
     },
     "TEMPLATES": {
@@ -36,6 +56,14 @@
                 "common dbscan parameters",
                 "sklearn dbscan parameters",
                 "dbscan datasets"
+            ]
+        },
+        "sklearn dbscan trees": {
+            "SETS": [
+                "sklearn-ex[cpu] implementations",
+                "common dbscan parameters",
+                "sklearn dbscan tree parameters",
+                "dbscan tree datasets"
             ]
         },
         "cuml dbscan": {
