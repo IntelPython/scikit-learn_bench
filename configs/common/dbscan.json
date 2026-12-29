@@ -18,6 +18,14 @@
                 }
             }
         },
+        "sklearn dbscan tree parameters": {
+            "algorithm": {
+                "estimator_params": {
+                    "algorithm": ["kd_tree", "ball_tree"],
+                    "n_jobs": "[SPECIAL_VALUE]physical_cpus"
+                }
+            }
+        },
         "cuml dbscan parameters": {
             "algorithm": {
                 "estimator_params": { "calc_core_sample_indices": false, "verbose": 2 }

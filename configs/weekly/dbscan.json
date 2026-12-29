@@ -32,6 +32,30 @@
                     "split_kwargs": { "ignore": true }
                 }
             ]
+        },
+        "high-load dbscan tree datasets": {
+            "data": [
+                {
+                    "dataset": "road_network",
+                    "split_kwargs": { "ignore": true },
+                    "preprocessing_kwargs": { "normalize": "standard" }
+                },
+                {
+                    "dataset": "susy",
+                    "split_kwargs": { "train_size": 800000 },
+                    "preprocessing_kwargs": { "normalize": "standard" }
+                },
+                {
+                    "source": "make_blobs",
+                    "generation_kwargs": { "centers": 20, "n_samples": 1000000, "n_features": 16, "cluster_std": 2.0 },
+                    "split_kwargs": { "ignore": true }
+                },
+                {
+                    "source": "make_moons",
+                    "generation_kwargs": { "n_samples": 1000000, "noise": 0.05 },
+                    "split_kwargs": { "ignore": true }
+                }
+            ]
         }
     },
     "TEMPLATES": {
@@ -41,6 +65,14 @@
                 "common dbscan parameters",
                 "sklearn dbscan parameters",
                 "high-load dbscan datasets"
+            ]
+        },
+        "sklearn dbscan trees": {
+            "SETS": [
+                "sklearn-ex[cpu] implementations",
+                "common dbscan parameters",
+                "sklearn dbscan tree parameters",
+                "high-load dbscan tree datasets"
             ]
         },
         "cuml dbscan": {
